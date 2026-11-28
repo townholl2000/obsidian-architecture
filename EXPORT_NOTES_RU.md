@@ -1,3 +1,5 @@
+> **Обновлённая версия:** руководство по Firebase Authentication и деплою Next.js на Vercel — [DEPLOY_AUTH_RU.md](DEPLOY_AUTH_RU.md). Текст ниже описывает исходный экспорт до обновления.
+
 # Экспорт Obsidian — архитектурная студия
 
 Оригинальные исходники текущего проекта Sites, commit 3e83029d7cfad5d724f3bc6ad918647f50879a1b.

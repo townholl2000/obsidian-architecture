@@ -12,7 +12,9 @@
     "start": "next start",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
-    "test:auth": "node --experimental-transform-types --test tests/auth.test.mjs"
+    "test:auth": "node --experimental-transform-types --test tests/auth.test.mjs",
+    "test:kt2": "node --test tests/kt2.test.cjs",
+    "test:projects": "node --experimental-transform-types --test tests/project-data.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

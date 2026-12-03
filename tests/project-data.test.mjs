@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { splitImage, validImage, validResult, validSettings, MAX_IMAGE_BYTES, CHUNK_SIZE, UUID } from '../lib/project-data.ts';
+import { nextBudget } from '../lib/budget-policy.ts';
+const initial={reservedCents:0,renders:0,materials:0};
+test('budget: three global render attempts, never a fourth',()=>{let x=initial;for(let i=0;i<3;i++)x=nextBudget(x,'render');assert.equal(x.renders,3);assert.equal(nextBudget(x,'render'),null)});
+test('budget: aggregate allowance of 500 cents is not exceeded',()=>{let x=initial;for(let i=0;i<3;i++)x=nextBudget(x,'render');for(let i=0;i<20;i++)x=nextBudget(x,'materials');assert.equal(x.reservedCents,500);assert.equal(nextBudget(x,'materials'),null)});
+test('budget: corrupt counters fail closed',()=>assert.throws(()=>nextBudget({reservedCents:-1,renders:0,materials:0},'render')));
+test('image chunks round trip and stay under document limit',()=>{const data='x'.repeat(MAX_IMAGE_BYTES);const parts=splitImage(data);assert.equal(parts.join(''),data);assert.equal(parts.length,3);assert.ok(parts.every(p=>p.length<=CHUNK_SIZE));assert.deepEqual(splitImage(''),[])});
+test('reject unsupported and oversized image payloads',()=>{assert.equal(validImage(''),true);assert.equal(validImage('data:image/jpeg;base64,/9j/AAAA'),true);assert.equal(validImage('data:image/svg+xml;base64,AAAA'),false);assert.equal(validImage('data:image/jpeg;base64,/9j/'+ 'A'.repeat(MAX_IMAGE_BYTES)),false)});
+test('validate project fields',()=>{assert.equal(validResult({title:'Demo',summary:'',mode:'example',materials:[],notes:[]}),true);assert.equal(validResult({title:'Demo',summary:'',mode:'fake',materials:[],notes:[]}),false);assert.equal(validSettings({style:'a',building:'b',climate:'c',budget:'d',description:'e',jurisdiction:'KZ',filename:'f'}),true);assert.equal(validSettings({style:'a'}),false);assert.ok(UUID.test('12345678-1234-1234-1234-123456789abc'));assert.ok(!UUID.test('../other-user'))});

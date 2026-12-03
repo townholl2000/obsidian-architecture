@@ -48,3 +48,9 @@ yarn-error.log*
 .env*
 
 !.env.example
+
+# Local secrets
+.env*
+!.env.example
+*service-account*.json
+*firebase-adminsdk*.json

@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only the verified Next.js server (сервисный аккаунт через Firestore REST) accesses these records.
+    // Direct client reads/writes, including budget changes, are denied.
+    match /obsidianUsers/{document=**} { allow read, write: if false; }
+    match /obsidianPrivate/{document=**} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

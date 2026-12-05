@@ -54,3 +54,6 @@ yarn-error.log*
 !.env.example
 *service-account*.json
 *firebase-adminsdk*.json
+
+*.rar
+*.zip
